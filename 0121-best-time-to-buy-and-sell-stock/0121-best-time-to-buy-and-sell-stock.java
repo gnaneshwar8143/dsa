@@ -1,14 +1,13 @@
 class Solution {
-    public int maxProfit(int[] nums) {
+    public int maxProfit(int[]nums) {
+        int min=nums[0];
         int max=0;
-        int min=Integer.MAX_VALUE;
-        for(int i=0;i<nums.length;i++){
+        for(int i=1;i<nums.length;i++){
             min=Math.min(min,nums[i]);
-            int profit=nums[i]-min;
-            max=Math.max(max,profit);
+            int p=nums[i]-min;
+            max=Math.max(max,p);
         }
         return max;
-
         
     }
 }
