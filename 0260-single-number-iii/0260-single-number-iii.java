@@ -1,31 +1,24 @@
 class Solution {
     public int[] singleNumber(int[] nums) {
-      
         HashMap<Integer,Integer>map=new HashMap<>();
-        for( int i=0;i<nums.length;i++){
-            if(map.containsKey(nums[i])){
-                int count=map.get(nums[i]);
-                map.put(nums[i],count+1);
-            }
-            else{
-                map.put(nums[i],1);
+        for(int num:nums){
+            map.put(num,map.getOrDefault(num,0)+1);
+        }
+        int count=0;
+        for(int num:nums ){
+            if(map.get(num)==1){
+                count++;
             }
         }
-        List<Integer>list=new ArrayList<>();
-     
-
-        for( int i=0;i<nums.length;i++){
-            if(map.get(nums[i])==1){
-                list.add( nums[i]);
+        int ans[]=new int[count];
+        int i=0;
+        for(int num:nums){
+            if(map.get(num)==1){
+                ans[i]=num;
+                i++;
             }
-        }
-        int ans[]=new int[list.size()];
-        for(int i=0;i<list.size();i++){
-            ans[i]=list.get(i);
         }
         return ans;
-
-        
 
         
     }
