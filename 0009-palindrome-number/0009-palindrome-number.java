@@ -11,12 +11,7 @@ class Solution {
             num/=10;
 
         }
-        if(rem==x){
-            return true;
-        }
-        else{
-            return false;
-        }
+        return rem==x;
         
     }
 }
