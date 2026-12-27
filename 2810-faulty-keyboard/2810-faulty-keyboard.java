@@ -1,8 +1,8 @@
 class Solution {
     public String finalString(String s) {
-        StringBuilder ans= new StringBuilder();
+        StringBuilder ans=new StringBuilder();
         for(int i=0;i<s.length();i++){
-            char ch= s.charAt(i);
+            char ch=s.charAt(i);
             if(ch=='i'){
                 ans.reverse();
             }
@@ -13,5 +13,4 @@ class Solution {
         return ans.toString();
         
     }
-   
 }
