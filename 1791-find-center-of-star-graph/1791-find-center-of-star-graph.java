@@ -1,23 +1,11 @@
 class Solution {
-    public int findCenter(int[][] matrix) {
-        int rows = matrix.length;
-        Map<Integer, Integer> count = new HashMap<>();
-
-        for (int r = 0; r < rows; r++) {
-            Set<Integer> seenInRow = new HashSet<>();
-            for (int c = 0; c < matrix[r].length; c++) {
-                int val = matrix[r][c];
-                if (!seenInRow.contains(val)) {
-                    seenInRow.add(val);
-                    int nextCount = count.getOrDefault(val, 0) + 1;
-                    count.put(val, nextCount);
-                    if (nextCount == rows) {
-                        return val;
-                    }
-                }
-            }
+    public int findCenter(int[][] ma) {
+        if(ma[0][0]==ma[1][0]||ma[0][0]==ma[1][1]){
+            return ma[0][0];
         }
-        return -1;
+        else{
+            return ma[0][1];
+        }
         
     }
 }
