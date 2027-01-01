@@ -1,38 +1,51 @@
 class Solution {
     public int[] searchRange(int[] nums, int target) {
-        int first = findFirst(nums, target);
-        int last = findLast(nums, target);
-        return new int[]{first, last};
-    }
+        int ans[] =new int[2];
+        ans[0]=first(nums,target);
+        ans[1]=second(nums,target);
+        return ans;
 
-    private int findFirst(int[] nums, int target) {
-        int start = 0, end = nums.length - 1, res = -1;
-        while (start <= end) {
-            int mid = start + (end - start) / 2;
-            if (nums[mid] == target) {
-                res = mid;
-                end = mid - 1; // keep checking left side
-            } else if (nums[mid] < target) {
-                start = mid + 1;
-            } else {
-                end = mid - 1;
+        
+    }
+    private int first(int []nums,int f){
+        int left=0;
+        int right=nums.length-1;
+        int res=-1;
+        while(left<=right){
+            int mid= left+(right-left)/2;
+            if(nums[mid]==f){
+                res=mid;
+                right=mid-1;
+
             }
+            else if(f>nums[mid]){
+                left=mid+1;
+            }
+            else{
+                right=mid-1;
+            }
+
         }
         return res;
     }
+        private int second(int []nums,int s){
+        int left=0;
+        int right=nums.length-1;
+        int res=-1;
+        while(left<=right){
+            int mid= left+(right-left)/2;
+            if(nums[mid]==s){
+                res=mid;
+                left=mid+1;
 
-    private int findLast(int[] nums, int target) {
-        int start = 0, end = nums.length - 1, res = -1;
-        while (start <= end) {
-            int mid = start + (end - start) / 2;
-            if (nums[mid] == target) {
-                res = mid;
-                start = mid + 1; // keep checking right side
-            } else if (nums[mid] < target) {
-                start = mid + 1;
-            } else {
-                end = mid - 1;
             }
+            else if(s>nums[mid]){
+                left=mid+1;
+            }
+            else{
+                right=mid-1;
+            }
+
         }
         return res;
     }
